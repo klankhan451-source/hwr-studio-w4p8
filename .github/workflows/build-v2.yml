@@ -16,7 +16,7 @@ jobs:
           node-version: 20
       - name: Install dependencies
         working-directory: src
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --legacy-peer-deps
       - name: Build with relative base
         working-directory: src
         run: npx vite build --base ./
