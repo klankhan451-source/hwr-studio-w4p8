@@ -1,0 +1,27 @@
+name: Build HWR v2
+on:
+  workflow_dispatch:
+  push:
+    branches: [v2]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip source
+        run: |
+          mkdir -p src && unzip -o source.zip -d src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        working-directory: src
+        run: npm install --no-audit --no-fund
+      - name: Build with relative base
+        working-directory: src
+        run: npx vite build --base ./
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hwr-dist
+          path: src/dist
