@@ -1,0 +1,43 @@
+name: Deploy HWR v2 to main
+on:
+  push:
+    branches: [v2]
+permissions:
+  contents: write
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v2
+      - name: Unzip source
+        run: |
+          mkdir -p src && unzip -o source.zip -d src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        working-directory: src
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+      - name: Build with relative base
+        working-directory: src
+        run: npx vite build --base ./
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-site
+      - name: Copy dist into main checkout
+        run: |
+          cp src/dist/index.html main-site/index.html
+          mkdir -p main-site/assets
+          cp src/dist/assets/* main-site/assets/
+      - name: Commit and push to main
+        working-directory: main-site
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add index.html assets
+          git commit -m "Deploy v2 build (fixed edition)" || echo "nothing to commit"
+          git push origin HEAD:main
