@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>Expiry check temp</title>
+<h1>Expiry check (temporary)</h1>
+<label>Name <input id=n></label><br>
+<label>Code <input id=c></label><br>
+<label>Stored expires <input id=x placeholder="2026-12-14T14:39:00+06:00"></label><br>
+<button id=v>Verify via API</button>
+<button id=s>Save session then open tool</button>
+<button id=r>Restore test session</button>
+<button id=clear>Clear session</button>
+<pre id=o></pre>
+<script>
+var API='https://script.google.com/macros/s/AKfycbxeKlBFFzQbpJ1qhO-T_apyFk7p4qVR5LXfbac-9XU6o2wPGQ3uKxxyjydkYB2Es_E/exec';
+var o=document.getElementById('o');
+document.getElementById('v').onclick=function(){o.textContent='Checking...';fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:document.getElementById('n').value,code:document.getElementById('c').value})}).then(function(r){return r.json()}).then(function(d){o.textContent=JSON.stringify(d)}).catch(function(e){o.textContent='ERROR '+e})};
+document.getElementById('s').onclick=function(){var s={buyerName:document.getElementById('n').value,licenceCode:document.getElementById('c').value,verifiedAt:new Date().toISOString(),mode:'live'};var x=document.getElementById('x').value.trim();if(x)s.expires=x;localStorage.setItem('hwsp_licence_session_v1',JSON.stringify(s));location.href='./';};
+document.getElementById('r').onclick=function(){localStorage.setItem('hwsp_licence_session_v1',JSON.stringify({buyerName:'Test',licenceCode:'HWR-TEST01',verifiedAt:new Date().toISOString(),mode:'test'}));o.textContent='test session restored'};
+document.getElementById('clear').onclick=function(){localStorage.removeItem('hwsp_licence_session_v1');o.textContent='session cleared'};
+o.textContent='current session: '+localStorage.getItem('hwsp_licence_session_v1');
+</script>
