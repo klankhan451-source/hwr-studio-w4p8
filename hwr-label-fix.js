@@ -38,7 +38,7 @@
   }
   function fit() {
     document.querySelectorAll('*').forEach(function (el) {
-      if (el.children.length || el.dataset.hwrFit) return;
+      if (el.dataset.hwrFit) return;
       var t = (el.textContent || '').trim();
       var shrink = 0;
       if (t === 'HANDWRITING') shrink = 0.88;
