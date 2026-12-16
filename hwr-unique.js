@@ -97,7 +97,7 @@
   document.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('button'):null;if(!b)return;
     var t=b.textContent.replace(/\s+/g,' ').trim();
-    if(/Generate.*Workbook|Review & Export Book/.test(t)){
+    if(/^Generate Complete Workbook|^Generate \d+-Page Workbook|Review & Export Book/.test(t)){
       if(bypass){bypass=false;return;}
       if(applying){e.preventDefault();e.stopImmediatePropagation();return;}
       e.preventDefault();e.stopImmediatePropagation();applying=true;newSeed();run();
