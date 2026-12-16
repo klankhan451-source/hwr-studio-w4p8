@@ -8,8 +8,8 @@
 (function () {
   'use strict';
   function fixText(s) {
-    s = s.replace('Big tracing letters A\u2013Z, numbers 0\u201310', 'Big tracing letters A\u2013J, numbers 0\u201310');
-    s = s.replace('Complete letters A\u2013Z, numbers 0\u201320', 'Complete letters A\u2013Z, numbers 0\u201310');
+    s = s.replace('letters A\u2013Z, and numbers 0\u201310', 'letters A\u2013J, and numbers 0\u201310');
+    s = s.replace('letter formation, numbers 0\u201320,', 'letter formation, numbers 0\u201310,');
     s = s.replace(/Numbers 0\u201320 \((\d+) pages\)/g, function (m, n) {
       if (n === '11') return 'Numbers 0\u201310 (11 pages)';
       if (n === '10') return 'Numbers 11\u201320 (10 pages)';
